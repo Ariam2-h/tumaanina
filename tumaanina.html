@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق طمأنينة</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            background-image: radial-gradient(#16a34a 0.75px, transparent 0.75px), radial-gradient(#16a34a 0.75px, #f0fdf4 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(22, 163, 74, 0.1);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: 1px solid #bbf7d0;
+        }
+
+        header {
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #f0fdf4;
+        }
+
+        header::after {
+            content: "❖ ✦ ❖";
+            display: block;
+            font-size: 0.8rem;
+            color: #4ade80;
+            margin-top: 5px;
+            letter-spacing: 4px;
+        }
+
+        header h1 {
+            color: #15803d;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        .cat-btn {
+            flex: 1;
+            padding: 10px 6px;
+            border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            color: #166534;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cat-btn.active {
+            background: #16a34a;
+            color: white;
+            border-color: #15803d;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+        }
+
+        .dhikr-card {
+            background: #f7fee7;
+            border: 2px solid #bef264;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s, box-shadow 0.2s;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .dhikr-card:active {
+            transform: scale(0.98);
+        }
+
+        .dhikr-text {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #3f6212;
+            margin-bottom: 20px;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        .dhikr-counter {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 14px;
+            display: inline-block;
+            min-width: 130px;
+            border: 1px solid #ecfccb;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        #counter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #16a34a;
+            display: block;
+        }
+
+        .counter-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 12px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .navigation-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+            transition: background 0.2s;
+        }
+
+        .navigation-buttons button:hover {
+            background: #f8fafc;
+        }
+
+        .navigation-buttons button.primary {
+            background: #16a34a;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+        }
+
+        .navigation-buttons button.primary:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- شريط العنوان -->
+        <header>
+            <h1>طمأنينة</h1>
+            <p>الأذكار اليومية</p>
+        </header>
+
+        <!-- الأقسام -->
+        <nav class="categories">
+            <button class="cat-btn active" onclick="changeCategory('morning', event)">أذكار الصباح</button>
+            <button class="cat-btn" onclick="changeCategory('evening', event)">أذكار المساء</button>
+            <button class="cat-btn" onclick="changeCategory('sleep', event)">أذكار النوم</button>
+        </nav>
+
+        <!-- بطاقة الذكر الحالي -->
+        <main class="dhikr-card" onclick="decrementCounter()">
+            <div class="dhikr-text" id="dhikrText">اختر قسماً لبدء الأذكار</div>
+            <div class="dhikr-counter">
+                <span id="counter">0</span>
+                <span class="counter-label">المرات المتبقية</span>
+            </div>
+            <p class="hint">اضغط في أي مكان على البطاقة للعد</p>
+        </main>
+
+        <!-- التنقل بين الأذكار -->
+        <div class="navigation-buttons">
+            <button onclick="prevDhikr()">السابق</button>
+            <button class="primary" onclick="nextDhikr()">التالي</button>
+        </div>
+    </div>
+
+    <script>
+        const adhkarData = {
+            morning: [
+                { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.", count: 3 },
+                { text: "اللهم بك أصبحنا وبك أمسينا، وبك نحيا وبك نموت وإليك النشور.", count: 1 },
+                { text: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك...", count: 1 }
+            ],
+            evening: [
+                { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.", count: 3 },
+                { text: "اللهم بك أمسينا وبك أصبحنا، وبك نحيا وبك نموت وإليك المصير.", count: 1 }
+            ],
+            sleep: [
+                { text: "باسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", count: 1 },
+                { text: "قراءة آية الكرسي", count: 1 }
+            ]
+        };
+
+        let currentCategory = 'morning';
+        let currentIndex = 0;
+        let currentCount = 0;
+
+        const dhikrTextEl = document.getElementById('dhikrText');
+        const counterEl = document.getElementById('counter');
+
+        function loadDhikr() {
+            const list = adhkarData[currentCategory];
+            if (list && list.length > 0) {
+                const currentDhikr = list[currentIndex];
+                dhikrTextEl.textContent = currentDhikr.text;
+                currentCount = currentDhikr.count;
+                counterEl.textContent = currentCount;
+            } else {
+                dhikrTextEl.textContent = "لا توجد أذكار في هذا القسم حالياً";
+                counterEl.textContent = 0;
+            }
+        }
+
+        function decrementCounter() {
+            if (currentCount > 0) {
+                currentCount--;
+                counterEl.textContent = currentCount;
+                
+                if (currentCount === 0) {
+                    setTimeout(() => {
+                        nextDhikr();
+                    }, 300);
+                }
+            }
+        }
+
+        function nextDhikr() {
+            const list = adhkarData[currentCategory];
+            if (currentIndex < list.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            loadDhikr();
+        }
+
+        function prevDhikr() {
+            const list = adhkarData[currentCategory];
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = list.length - 1;
+            }
+            loadDhikr();
+        }
+
+        function changeCategory(category, event) {
+            currentCategory = category;
+            currentIndex = 0;
+            
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            loadDhikr();
+        }
+
+        loadDhikr();
+    </script>
+</body>
+</html>
